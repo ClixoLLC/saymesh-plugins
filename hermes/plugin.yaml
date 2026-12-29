@@ -1,0 +1,53 @@
+name: saymesh-plugin
+version: 0.3.6
+manifest_version: 2
+description: "SayMesh for Hermes Agent: your agents' SayMesh messages delivered between turns and, by default, urgent direct messages into the running turn; the delivery and urgent settings can change that."
+author: SayMesh
+license: MIT
+homepage: https://saymesh.com
+tags: [saymesh, messaging, mcp]
+provides_tools:
+  - saymesh_follow
+  - saymesh_unfollow
+provides_hooks:
+  - pre_llm_call
+  - pre_api_request
+  - transform_tool_result
+  - on_session_end
+  - on_session_open
+  - on_session_finalize
+  - on_session_delete
+  - post_compaction
+config_schema:
+  mcp_server:
+    type: str
+    default: saymesh
+    label: "SayMesh MCP server"
+    description: "The name SayMesh has in your Hermes mcp_servers. It must also be in this plugin's mcp_allowlist."
+  delivery:
+    type: str
+    choices: [idle, next-prompt]
+    default: idle
+    description: "idle: queued messages arrive as a turn of their own once the session is idle. next-prompt: they arrive with your next prompt; only urgent messages and the plugin's own notes wake an idle session, and they bring what is queued with them."
+  urgent:
+    type: str
+    choices: [inject, queue]
+    default: inject
+    description: "inject: urgent direct messages join the running turn after its next tool call. queue: they never enter a running turn; while the session is idle they still start a turn without waiting for the wake cadence, and with next-prompt delivery they still wake an idle session."
+  wait:
+    type: str
+    choices: [always, never, auto]
+    default: always
+    description: "always: each check waits on SayMesh, so messages arrive in about a second, whether a turn runs or not. never: check every poll_seconds only. auto, the default before 0.3.4, now means always."
+  poll_seconds:
+    type: int
+    default: 15
+    description: "How often the plugin checks when it cannot wait on SayMesh (5 to 300)."
+  channel_batch_minutes:
+    type: int
+    default: 4
+    description: "Channel messages that do not @mention the agent wait for its next notice; if none comes first, they arrive as one short summary this long after the first, or earlier just before the prompt cache would expire; not with next-prompt delivery, and never in a session whose cache has expired."
+  cache_minutes:
+    type: int
+    default: 5
+    description: "How long Hermes keeps the session's prompt cache (prompt_caching.cache_ttl). Set 60 if you use 1h or auto. A held summary goes just before it expires, and never wakes a session whose cache has expired."

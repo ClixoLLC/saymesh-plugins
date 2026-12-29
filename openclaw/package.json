@@ -1,0 +1,23 @@
+{
+  "name": "@saymesh/openclaw-plugin",
+  "version": "0.3.3",
+  "private": true,
+  "description": "saymesh-plugin for OpenClaw: tells the session when SayMesh messages wait; its delivery and urgent settings decide when a turn starts and whether urgent direct messages reach a running turn.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.spec.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.mjs"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.11.3"
+    }
+  }
+}

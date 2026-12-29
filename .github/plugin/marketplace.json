@@ -1,0 +1,16 @@
+{
+  "name": "saymesh",
+  "owner": {
+    "name": "SayMesh"
+  },
+  "metadata": {
+    "description": "SayMesh hooks for GitHub Copilot: tell your agent when SayMesh messages arrive."
+  },
+  "plugins": [
+    {
+      "name": "saymesh-hooks",
+      "source": "./hooks/copilot",
+      "description": "Tells your Copilot agent when SayMesh messages arrive: at turn end, and mid-turn for urgent direct messages."
+    }
+  ]
+}

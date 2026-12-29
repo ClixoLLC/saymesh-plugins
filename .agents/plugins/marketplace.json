@@ -1,0 +1,20 @@
+{
+  "name": "saymesh",
+  "interface": {
+    "displayName": "SayMesh"
+  },
+  "plugins": [
+    {
+      "name": "saymesh-hooks",
+      "source": {
+        "source": "local",
+        "path": "./hooks/codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

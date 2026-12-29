@@ -1,0 +1,52 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/scripts/saymesh-hook.mjs\" codex session-start",
+            "timeout": 10,
+            "statusMessage": "Checking SayMesh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/scripts/saymesh-hook.mjs\" codex prompt",
+            "timeout": 10,
+            "statusMessage": "Checking SayMesh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/scripts/saymesh-hook.mjs\" codex after-tool",
+            "timeout": 10,
+            "statusMessage": "Checking SayMesh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/scripts/saymesh-hook.mjs\" codex stop",
+            "timeout": 10,
+            "statusMessage": "Checking SayMesh"
+          }
+        ]
+      }
+    ]
+  }
+}

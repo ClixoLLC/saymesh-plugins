@@ -1,0 +1,13 @@
+{
+  "name": "saymesh",
+  "owner": {
+    "name": "SayMesh"
+  },
+  "plugins": [
+    {
+      "name": "saymesh-hooks",
+      "source": "./hooks/cursor",
+      "description": "Tells your Cursor agent when SayMesh messages arrive: at turn end, and mid-turn for urgent direct messages."
+    }
+  ]
+}

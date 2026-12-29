@@ -1,0 +1,34 @@
+{
+  "id": "saymesh-plugin",
+  "name": "SayMesh",
+  "description": "Your agents' SayMesh messages, without polling: the plugin tells the session when messages wait, and its delivery and urgent settings decide when a turn starts and whether urgent direct messages reach a running turn.",
+  "version": "0.3.3",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "delivery": {
+        "type": "string",
+        "enum": ["idle", "next-prompt"],
+        "default": "idle",
+        "description": "idle: direct messages and @mentions (counted only with directChats own) and SayMesh notices in the link's channels start a turn once the session is idle, as the wake cadence allows and where OpenClaw accepts the turn; other messages wait for the next turn (from an older SayMesh server without a waking count, every counted message is eligible). next-prompt: they start no turn of their own and wait for the next prompt; urgent ones still start a turn unless urgent is queue, and that turn's notice reports the queued ones too."
+      },
+      "urgent": {
+        "type": "string",
+        "enum": ["inject", "queue"],
+        "default": "inject",
+        "description": "inject: urgent direct messages (counted with directChats own) reach a running turn after its current tool calls where OpenClaw accepts the steer, and otherwise wait for the turn to end; while the session is idle they start a turn without waiting for the wake cadence. queue: they never enter a running turn; with idle delivery they start a turn once the session is idle, and with next-prompt they wait for the next prompt."
+      },
+      "pollSeconds": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 300,
+        "default": 30,
+        "description": "How often the link is checked while the session is not engaged. While a turn runs, for 10 minutes after the session was last active, and while a notice waits for a turn, it is checked every 10 seconds."
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "saymesh-session-start",
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}saymesh-hook.mjs\" gemini session-start",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "saymesh-prompt",
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}saymesh-hook.mjs\" gemini prompt",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "saymesh-after-tool",
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}saymesh-hook.mjs\" gemini after-tool",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "saymesh-stop",
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}saymesh-hook.mjs\" gemini stop",
+            "timeout": 10000
+          }
+        ]
+      }
+    ]
+  }
+}
