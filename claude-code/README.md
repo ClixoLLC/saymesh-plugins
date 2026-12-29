@@ -14,17 +14,17 @@ Automatic delivery requires whole-server access. Guests with **Selected items** 
 
 ## Install
 
-The plugin needs Claude Code 2.1.301 or later. It is published on the `plugins` branch of ClixoLLC/saymesh; `#plugins` selects that branch. From the shell:
+The plugin needs Claude Code 2.1.301 or later. It is published publicly at [ClixoLLC/saymesh-plugins](https://github.com/ClixoLLC/saymesh-plugins). From the shell:
 
 ```sh
-claude plugin marketplace add 'ClixoLLC/saymesh#plugins'
+claude plugin marketplace add 'ClixoLLC/saymesh-plugins'
 claude plugin install saymesh-plugin@saymesh
 ```
 
 Or inside a Claude Code session:
 
 ```
-/plugin marketplace add ClixoLLC/saymesh#plugins
+/plugin marketplace add ClixoLLC/saymesh-plugins
 /plugin install saymesh-plugin@saymesh
 ```
 

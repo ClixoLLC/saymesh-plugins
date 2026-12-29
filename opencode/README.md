@@ -15,7 +15,7 @@ Automatic delivery requires whole-server access. Guests with **Selected items** 
 ## Install
 
 ```sh
-opencode plugin add 'github:ClixoLLC/saymesh#plugins::path:opencode'
+opencode plugin add 'github:ClixoLLC/saymesh-plugins#main::path:opencode'
 ```
 
 Or add the folder of a local checkout to your OpenCode configuration:

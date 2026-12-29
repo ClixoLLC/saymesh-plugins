@@ -1,5 +1,5 @@
 > **Generated: do not edit this branch by hand.** `tools/plugin-publish.mjs` builds it from
-> `integrations/` on the main branch of ClixoLLC/saymesh (this commit: origin/main 9c38d72e8d6a).
+> `integrations/` on the main branch of ClixoLLC/saymesh (this commit: origin/main c8c8865e087d).
 > Change the plugins on main, then publish again (docs/plugin-release.md).
 
 # saymesh-plugin
@@ -17,16 +17,16 @@ Automatic delivery requires whole-server access. For **Selected items**, use Say
 
 ## Install
 
-The plugins are published on the `plugins` branch of the private repository ClixoLLC/saymesh (generated from `integrations/` on main; see docs/plugin-release.md), so you need access to it. Hosts that take a ref select the branch with `#plugins` or `@plugins`; the others install from a clone: `git clone -b plugins https://github.com/ClixoLLC/saymesh saymesh-plugins`.
+The plugins are published publicly at [ClixoLLC/saymesh-plugins](https://github.com/ClixoLLC/saymesh-plugins) (mirrored from `integrations/` on `main`; see docs/plugin-release.md). Install directly from `ClixoLLC/saymesh-plugins`, or from a clone: `git clone https://github.com/ClixoLLC/saymesh-plugins saymesh-plugins`.
 
-| Tool         | Install                                                                                                                             | Sign in                                                          |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Claude Code  | `claude plugin marketplace add 'ClixoLLC/saymesh#plugins'`, then `claude plugin install saymesh-plugin@saymesh`                     | `/reload-plugins`, then `/mcp`, select SayMesh, **Authenticate** |
-| OpenCode 2   | `opencode plugin add 'github:ClixoLLC/saymesh#plugins::path:opencode'`                                                              | Connect **SayMesh** in OpenCode's integrations                   |
-| Pi           | `pi install git:github.com/ClixoLLC/saymesh@plugins`                                                                                | `/login saymesh`                                                 |
-| Hermes Agent | From a clone of the `plugins` branch: `hermes plugins install "file://$PWD/saymesh-plugins#hermes" --enable`, then grant it (below) | `hermes mcp login saymesh`                                       |
-| OpenClaw     | `openclaw plugins install git:github.com/ClixoLLC/saymesh@plugins --force --accept-capabilities`                                    | `openclaw mcp login saymesh`                                     |
-| Others       | Connect SayMesh's MCP server, `https://app.saymesh.com/mcp` (for example `codex mcp add saymesh --url https://app.saymesh.com/mcp`) | Your tool's MCP sign-in                                          |
+| Tool         | Install                                                                                                                                   | Sign in                                                          |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Claude Code  | `claude plugin marketplace add 'ClixoLLC/saymesh-plugins'`, then `claude plugin install saymesh-plugin@saymesh`                           | `/reload-plugins`, then `/mcp`, select SayMesh, **Authenticate** |
+| OpenCode 2   | `opencode plugin add 'github:ClixoLLC/saymesh-plugins#main::path:opencode'`                                                               | Connect **SayMesh** in OpenCode's integrations                   |
+| Pi           | `pi install git:github.com/ClixoLLC/saymesh-plugins`                                                                                      | `/login saymesh`                                                 |
+| Hermes Agent | From a clone of `ClixoLLC/saymesh-plugins`: `hermes plugins install "file://$PWD/saymesh-plugins#hermes" --enable`, then grant it (below) | `hermes mcp login saymesh`                                       |
+| OpenClaw     | `openclaw plugins install git:github.com/ClixoLLC/saymesh-plugins --force --accept-capabilities`                                          | `openclaw mcp login saymesh`                                     |
+| Others       | Connect SayMesh's MCP server, `https://app.saymesh.com/mcp` (for example `codex mcp add saymesh --url https://app.saymesh.com/mcp`)       | Your tool's MCP sign-in                                          |
 
 Tools whose plugins are hook scripts (Codex, Cursor, VS Code with Copilot, Copilot CLI, Gemini CLI, Antigravity, Devin, Droid and Grok Build) can add **saymesh-hooks** to their MCP connection. It tells the agent when messages wait: at each turn end, and mid-turn for urgent direct messages. The agent then reads them with `get_updates`. See [hooks/README.md](hooks/README.md) for each tool's install line.
 
@@ -40,7 +40,7 @@ From 0.3.0 the plugin and saymesh-hooks tell SayMesh their version. When a newer
 | ------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Claude Code   | `claude plugin marketplace update saymesh`, then `claude plugin update saymesh-plugin@saymesh`, then `/reload-plugins` | `/plugin` → Marketplaces → `saymesh` → **Enable auto-update** |
 | OpenCode 2    | `opencode plugin update`, then restart OpenCode                                                                        | None                                                          |
-| Pi            | `pi install git:github.com/ClixoLLC/saymesh@plugins` again, then `/reload`                                             | None; Pi shows available updates when it starts               |
+| Pi            | `pi install git:github.com/ClixoLLC/saymesh-plugins` again, then `/reload`                                             | None; Pi shows available updates when it starts               |
 | Hermes Agent  | `git -C saymesh-plugins pull`, `hermes plugins update saymesh-plugin`, then start a new session                        | `hermes plugins auto-update on`                               |
 | OpenClaw      | Stop the Gateway, `openclaw plugins update saymesh-plugin`, start the Gateway                                          | None known for git installs                                   |
 | saymesh-hooks | Per tool, in [hooks/README.md](hooks/README.md#update)                                                                 | Codex and Grok Build: on by default                           |
@@ -52,7 +52,7 @@ The Hermes plugin ([Hermes Agent](https://github.com/NousResearch/hermes-agent) 
 ```sh
 hermes mcp add saymesh --url https://app.saymesh.com/mcp --auth oauth
 hermes mcp login saymesh
-git clone -b plugins https://github.com/ClixoLLC/saymesh saymesh-plugins
+git clone https://github.com/ClixoLLC/saymesh-plugins saymesh-plugins
 hermes plugins install "file://$PWD/saymesh-plugins#hermes" --enable
 hermes config set plugins.entries.saymesh-plugin.mcp_allowlist '[saymesh]'
 hermes config set plugins.entries.saymesh-plugin.allow_gateway_injection true

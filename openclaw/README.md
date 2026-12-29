@@ -29,10 +29,10 @@ You need OpenClaw 2026.11.3 or later, with the Gateway running.
 2. Install the plugin:
 
    ```sh
-   openclaw plugins install git:github.com/ClixoLLC/saymesh@plugins --force --accept-capabilities
+   openclaw plugins install git:github.com/ClixoLLC/saymesh-plugins --force --accept-capabilities
    ```
 
-   `@plugins` selects the `plugins` branch, where the plugins are published. OpenClaw installs from the root of that branch, so this one line is enough. The SSH form `git:git@github.com:ClixoLLC/saymesh.git@plugins` also works. `--force` accepts a source outside ClawHub. `--accept-capabilities` accepts the plugin's hooks and its background service.
+   It is published publicly at [ClixoLLC/saymesh-plugins](https://github.com/ClixoLLC/saymesh-plugins). OpenClaw installs from the root of that repository, so this one line is enough. The SSH form `git:git@github.com:ClixoLLC/saymesh-plugins.git` also works. `--force` accepts a source outside ClawHub. `--accept-capabilities` accepts the plugin's hooks and its background service.
 
 3. Restart the Gateway. `openclaw plugins inspect saymesh-plugin --runtime` must show `status: loaded`.
 

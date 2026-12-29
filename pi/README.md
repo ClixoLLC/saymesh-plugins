@@ -17,8 +17,8 @@ Automatic delivery requires whole-server access. Guests with **Selected items** 
 Pi clones `git:github.com/…` over HTTPS, so you need no GitHub SSH key.
 
 ```sh
-pi install git:github.com/ClixoLLC/saymesh@plugins       # HTTPS
-pi install git:git@github.com:ClixoLLC/saymesh@plugins   # SSH, with your GitHub SSH key
+pi install git:github.com/ClixoLLC/saymesh-plugins       # HTTPS
+pi install git:git@github.com:ClixoLLC/saymesh-plugins   # SSH, with your GitHub SSH key
 pi install /path/to/saymesh-plugin/pi                    # from a local checkout
 ```
 

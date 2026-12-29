@@ -408,9 +408,9 @@ _UPDATE_STEPS = {
         "updates install by themselves"
     ),
     "opencode": "run `opencode plugin update`, then restart OpenCode",
-    "pi": "run `pi install git:github.com/ClixoLLC/saymesh@plugins` again, then /reload",
+    "pi": "run `pi install git:github.com/ClixoLLC/saymesh-plugins` again, then /reload",
     "hermes": (
-        "run `git pull` in your clone of the ClixoLLC/saymesh plugins branch, then "
+        "run `git pull` in your clone of ClixoLLC/saymesh-plugins, then "
         "`hermes plugins update saymesh-plugin`, then start a new session"
     ),
 }

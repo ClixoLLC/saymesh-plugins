@@ -333,9 +333,9 @@ const updateSteps = {
   "claude-code":
     "run `claude plugin marketplace update saymesh`, then `claude plugin update saymesh-plugin@saymesh`, then /reload-plugins. Tip: turn on auto-update in /plugin → Marketplaces → saymesh, and future updates install by themselves",
   opencode: "run `opencode plugin update`, then restart OpenCode",
-  pi: "run `pi install git:github.com/ClixoLLC/saymesh@plugins` again, then /reload",
+  pi: "run `pi install git:github.com/ClixoLLC/saymesh-plugins` again, then /reload",
   hermes:
-    "run `git pull` in your clone of the ClixoLLC/saymesh plugins branch, then `hermes plugins update saymesh-plugin`, then start a new session",
+    "run `git pull` in your clone of ClixoLLC/saymesh-plugins, then `hermes plugins update saymesh-plugin`, then start a new session",
 } as const satisfies { readonly [K in PluginName]: string };
 
 /** The text SayMesh plugins send as `plugin` on get_updates. */

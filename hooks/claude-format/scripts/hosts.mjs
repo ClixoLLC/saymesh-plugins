@@ -97,7 +97,7 @@ const claudeRender = (hook, reply) => {
 export const claude = {
   name: "claude",
   updateSteps:
-    "run `git pull` in your clone of the ClixoLLC/saymesh plugins branch then `devin plugins update saymesh-hooks` in Devin, `droid plugin marketplace update 'saymesh@plugins'` then `droid plugin update 'saymesh-hooks@saymesh@plugins' --scope user` in Droid, or `grok plugin update saymesh-hooks` in Grok Build, then start a new session",
+    "run `git pull` in your clone of ClixoLLC/saymesh-plugins then `devin plugins update saymesh-hooks` in Devin, `droid plugin marketplace update 'saymesh-plugins'` then `droid plugin update 'saymesh-hooks@saymesh-plugins' --scope user` in Droid, or `grok plugin update saymesh-hooks` in Grok Build, then start a new session",
   parse: (kind, input, env) =>
     event(kind, {
       sessionId: first(input, ["session_id", "sessionId"]),
@@ -135,7 +135,7 @@ export const codex = {
 export const cursor = {
   name: "cursor",
   updateSteps:
-    "run `git pull` in your clone of the ClixoLLC/saymesh plugins branch, copy its hooks/cursor over ~/.cursor/plugins/local/saymesh-hooks, then reload the Cursor window",
+    "run `git pull` in your clone of ClixoLLC/saymesh-plugins, copy its hooks/cursor over ~/.cursor/plugins/local/saymesh-hooks, then reload the Cursor window",
   idleNote: turnOnly,
   parse: (kind, input) => {
     const roots = Array.isArray(input.workspace_roots) ? input.workspace_roots : [];
@@ -197,7 +197,7 @@ export const copilot = {
 export const gemini = {
   name: "gemini",
   updateSteps:
-    "run `git pull` in your clone of the ClixoLLC/saymesh plugins branch, then `gemini extensions update saymesh-hooks`, then restart Gemini CLI",
+    "run `git pull` in your clone of ClixoLLC/saymesh-plugins, then `gemini extensions update saymesh-hooks`, then restart Gemini CLI",
   idleNote: turnOnly,
   parse: (kind, input, env) =>
     event(kind, {
@@ -368,7 +368,7 @@ const startWatcher = (script) =>
 export const antigravity = {
   name: "antigravity",
   updateSteps:
-    "run `git pull` in your clone of the ClixoLLC/saymesh plugins branch, then `agy plugin install <clone>/hooks/gemini` again, then restart Antigravity",
+    "run `git pull` in your clone of ClixoLLC/saymesh-plugins, then `agy plugin install <clone>/hooks/gemini` again, then restart Antigravity",
   idleNote: (script) =>
     `While you are idle, the SayMesh watcher starts a turn in this conversation when direct messages, @mentions of you or SayMesh notices wait; other channel messages wait for your next turn. Start it in every session that joins SayMesh, right after the hook confirms the link: ${startWatcher(script)} If the sandbox blocks node, run it again with BypassSandbox so the person can allow it. The person sees your reply in their window, but not the notice. It stops when Antigravity closes. If the person asks you to stop watching, stop its background task and do not start it again in this conversation. If Antigravity stopped it, for example after a resume, start it again.`,
   savedNote: (script) =>

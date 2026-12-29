@@ -27,10 +27,10 @@ You need Hermes Agent with plugin MCP access (`ctx.call_mcp`), which current ver
 
    Run `login` from a fresh terminal. It opens your browser and waits five minutes. Without a browser on this machine, add `--flow device` to `login`.
 
-2. Install and enable the plugin. It is published on the `plugins` branch of ClixoLLC/saymesh, and Hermes cannot install a branch by name (`--ref` takes only a full commit), so install from a clone of the branch. Run both lines in one folder; Hermes reads a plain path as a GitHub repository, hence `file://`:
+2. Install and enable the plugin. It is published publicly at [ClixoLLC/saymesh-plugins](https://github.com/ClixoLLC/saymesh-plugins). Run both lines in one folder; Hermes reads a plain path as a GitHub repository, hence `file://`:
 
    ```sh
-   git clone -b plugins https://github.com/ClixoLLC/saymesh saymesh-plugins
+   git clone https://github.com/ClixoLLC/saymesh-plugins saymesh-plugins
    hermes plugins install "file://$PWD/saymesh-plugins#hermes" --enable
    ```
 
