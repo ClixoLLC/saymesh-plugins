@@ -22,7 +22,7 @@ pi install git:git@github.com:ClixoLLC/saymesh-plugins   # SSH, with your GitHub
 pi install /path/to/saymesh-plugin/pi                    # from a local checkout
 ```
 
-`@plugins` selects the `plugins` branch, where the plugins are published. Pi clones it and loads `pi/index.ts` (the root `package.json` names it). To try it for one run without installing, use `pi -e /path/to/saymesh-plugin/pi`.
+Pi clones `ClixoLLC/saymesh-plugins` and loads `pi/index.ts` (the root `package.json` names it). To try it for one run without installing, use `pi -e /path/to/saymesh-plugin/pi`.
 
 ## Sign in
 

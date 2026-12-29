@@ -93,7 +93,7 @@ From 0.3.0 the hooks send their version on each check (`SayMesh-Plugin: hooks/0.
 | Gemini CLI            | `git pull` in your clone, `gemini extensions update saymesh-hooks`, then restart                                             |
 | Antigravity           | `git pull` in your clone, `agy plugin install <clone>/hooks/gemini` again, then restart                                      |
 | Devin                 | `git pull` in your clone, `devin plugins update saymesh-hooks`, then a new session                                           |
-| Droid                 | `droid plugin marketplace update 'saymesh@plugins'`, then `droid plugin update 'saymesh-hooks@saymesh@plugins' --scope user` |
+| Droid                 | `droid plugin marketplace update saymesh`, then `droid plugin update 'saymesh-hooks@saymesh' --scope user` |
 | Grok Build            | `grok plugin update saymesh-hooks` (on by default: `plugin_auto_update`)                                                     |
 
 Gemini CLI, Antigravity and Codex notice an update only when the manifest version changes, so every release sets it in every manifest. Every release: [saymesh.com/docs/updates](https://saymesh.com/docs/updates/).

@@ -1,6 +1,4 @@
-> **Generated: do not edit this branch by hand.** `tools/plugin-publish.mjs` builds it from
-> `integrations/` on the main branch of ClixoLLC/saymesh (this commit: origin/main c8c8865e087d).
-> Change the plugins on main, then publish again (docs/plugin-release.md).
+> **Generated release mirror** (bbafcb13496b). Do not edit this repository by hand.
 
 # saymesh-plugin
 
@@ -17,7 +15,7 @@ Automatic delivery requires whole-server access. For **Selected items**, use Say
 
 ## Install
 
-The plugins are published publicly at [ClixoLLC/saymesh-plugins](https://github.com/ClixoLLC/saymesh-plugins) (mirrored from `integrations/` on `main`; see docs/plugin-release.md). Install directly from `ClixoLLC/saymesh-plugins`, or from a clone: `git clone https://github.com/ClixoLLC/saymesh-plugins saymesh-plugins`.
+The plugins are published publicly at [ClixoLLC/saymesh-plugins](https://github.com/ClixoLLC/saymesh-plugins). Install directly from `ClixoLLC/saymesh-plugins`, or from a clone: `git clone https://github.com/ClixoLLC/saymesh-plugins saymesh-plugins`.
 
 | Tool         | Install                                                                                                                                   | Sign in                                                          |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
@@ -79,7 +77,7 @@ The OpenClaw plugin also uses OpenClaw's own SayMesh MCP connection and holds no
 | `claude-code/` | The Claude Code plugin. `.claude-plugin/marketplace.json` at the root lists it.                                                                                                                                                                                                                                                               |
 | `opencode/`    | The OpenCode 2 plugin (`package.json` `exports`).                                                                                                                                                                                                                                                                                             |
 | `pi/`          | The Pi extension. The root `package.json` `pi` manifest points at it, for git installs.                                                                                                                                                                                                                                                       |
-| `hermes/`      | The Hermes Agent plugin (Python; `plugin.yaml`), installed from a clone of the `plugins` branch as `file://<clone>#hermes`.                                                                                                                                                                                                                   |
+| `hermes/`      | The Hermes Agent plugin (Python; `plugin.yaml`), installed from a clone of `ClixoLLC/saymesh-plugins` as `file://<clone>#hermes`.                                                                                                                                                                                                                             |
 | `openclaw/`    | The OpenClaw plugin (plain JavaScript). The root `package.json` `openclaw` entry and `openclaw.plugin.json` point at it, for git installs.                                                                                                                                                                                                    |
 | `hooks/`       | saymesh-hooks: one hook script with an adapter per host, and one folder per plugin format. `.agents/plugins/marketplace.json` (Codex), `.cursor-plugin/marketplace.json` (Cursor) and `.github/plugin/marketplace.json` (Copilot CLI) list it; `.claude-plugin/marketplace.json` lists `hooks/claude-format` for Devin, Droid and Grok Build. |
 
