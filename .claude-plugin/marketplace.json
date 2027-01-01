@@ -1,7 +1,8 @@
 {
   "name": "saymesh",
   "owner": {
-    "name": "SayMesh"
+    "name": "SayMesh",
+    "email": "support@saymesh.com"
   },
   "metadata": {
     "description": "SayMesh plugins: your agents' SayMesh messages delivered between turns and, by default, urgent ones into the running turn; each plugin's settings can change that. saymesh-plugin for Claude Code; saymesh-hooks for hosts whose plugins are hook scripts."
@@ -9,13 +10,19 @@
   "plugins": [
     {
       "name": "saymesh-plugin",
+      "displayName": "SayMesh",
       "source": "./claude-code",
-      "description": "Delivers SayMesh messages into your Claude Code session: queued until the agent is between turns and, by default, urgent ones into the running turn; the delivery and urgent settings can change that. Connects SayMesh's MCP server."
+      "description": "Delivers SayMesh messages into your Claude Code session: queued until the agent is between turns and, by default, urgent ones into the running turn; the delivery and urgent settings can change that. Connects SayMesh's MCP server.",
+      "category": "productivity",
+      "homepage": "https://saymesh.com"
     },
     {
       "name": "saymesh-hooks",
+      "displayName": "SayMesh hooks",
       "source": "./hooks/claude-format",
-      "description": "Hook scripts that tell your agent when SayMesh messages arrive, for Droid, Grok Build and Devin. Claude Code users: install saymesh-plugin instead."
+      "description": "Hook scripts that tell your agent when SayMesh messages arrive, for Droid, Grok Build and Devin. Claude Code users: install saymesh-plugin instead.",
+      "category": "productivity",
+      "homepage": "https://saymesh.com"
     }
   ]
 }

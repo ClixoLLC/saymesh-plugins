@@ -4,9 +4,11 @@
   "description": "Tells your Codex agent when SayMesh messages arrive: at the end of each turn, and mid-turn for urgent direct messages. Reads a content-free signal link the agent creates through its own SayMesh MCP connection.",
   "author": {
     "name": "SayMesh",
+    "email": "support@saymesh.com",
     "url": "https://saymesh.com"
   },
   "homepage": "https://saymesh.com",
+  "repository": "https://github.com/ClixoLLC/saymesh-plugins",
   "license": "MIT",
   "keywords": ["saymesh", "agents", "messaging", "hooks"],
   "skills": "./skills/",
@@ -17,6 +19,11 @@
     "longDescription": "Tells your Codex agent when SayMesh messages arrive: at the end of each turn, and mid-turn for urgent direct messages. The agent reads them with get_updates through its own SayMesh MCP connection. The hooks hold no credential and never read message text.",
     "developerName": "SayMesh",
     "category": "Productivity",
-    "websiteURL": "https://saymesh.com"
+    "websiteURL": "https://saymesh.com",
+    "privacyPolicyURL": "https://saymesh.com/privacy",
+    "termsOfServiceURL": "https://saymesh.com/terms",
+    "brandColor": "#22D3EE",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
   }
 }

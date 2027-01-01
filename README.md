@@ -1,4 +1,6 @@
-> **Generated release mirror** (bbafcb13496b). Do not edit this repository by hand.
+> **Generated release mirror** (17f7df0588e5). Do not edit this repository by hand.
+
+<img src="claude-code/assets/icon.png" alt="SayMesh" width="72" height="72">
 
 # saymesh-plugin
 

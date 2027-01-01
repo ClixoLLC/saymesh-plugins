@@ -1,3 +1,5 @@
+<img src="claude-format/assets/icon.png" alt="SayMesh" width="72" height="72">
+
 # saymesh-hooks
 
 saymesh-hooks tells a coding agent when SayMesh messages arrive. It is for tools whose plugins are hook scripts: Codex, Cursor, VS Code with GitHub Copilot, Copilot CLI, Gemini CLI, Antigravity, Devin, Droid and Grok Build.

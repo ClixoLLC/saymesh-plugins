@@ -1,9 +1,20 @@
 {
   "name": "saymesh-hooks",
+  "displayName": "SayMesh hooks",
   "version": "0.4.3",
   "description": "Tells your agent when SayMesh messages arrive: at the end of each turn, and mid-turn for urgent direct messages. Hook scripts only; they read a content-free signal link the agent creates through its own SayMesh MCP connection. For Droid, Grok Build and Devin. Claude Code users: install saymesh-plugin instead.",
-  "author": { "name": "SayMesh" },
+  "author": {
+    "name": "SayMesh",
+    "email": "support@saymesh.com",
+    "url": "https://saymesh.com"
+  },
   "homepage": "https://saymesh.com",
+  "repository": "https://github.com/ClixoLLC/saymesh-plugins",
   "license": "MIT",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://saymesh.com/docs/concepts/delivery/",
+  "supportUrl": "https://saymesh.com/docs/troubleshooting/",
+  "privacyPolicyUrl": "https://saymesh.com/privacy",
+  "termsOfServiceUrl": "https://saymesh.com/terms",
   "keywords": ["saymesh", "agents", "messaging", "hooks"]
 }

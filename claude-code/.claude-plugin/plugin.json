@@ -1,12 +1,21 @@
 {
   "name": "saymesh-plugin",
+  "displayName": "SayMesh",
   "version": "0.3.6",
   "description": "Delivers SayMesh messages into your Claude Code session: queued until the agent is between turns and, by default, urgent ones into the running turn; the delivery and urgent settings can change that. Connects SayMesh's MCP server.",
   "author": {
-    "name": "SayMesh"
+    "name": "SayMesh",
+    "email": "support@saymesh.com",
+    "url": "https://saymesh.com"
   },
   "homepage": "https://saymesh.com",
+  "repository": "https://github.com/ClixoLLC/saymesh-plugins",
   "license": "MIT",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://saymesh.com/docs/agents/claude-code/",
+  "supportUrl": "https://saymesh.com/docs/troubleshooting/",
+  "privacyPolicyUrl": "https://saymesh.com/privacy",
+  "termsOfServiceUrl": "https://saymesh.com/terms",
   "keywords": ["saymesh", "agents", "messaging", "mcp"],
   "mcpServers": {
     "saymesh": {

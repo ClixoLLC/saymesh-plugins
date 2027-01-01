@@ -3,9 +3,12 @@
   "version": "0.4.3",
   "description": "Tells your Cursor agent when SayMesh messages arrive: at the end of each turn, and mid-turn for urgent direct messages. Reads a content-free signal link the agent creates through its own SayMesh MCP connection.",
   "author": {
-    "name": "SayMesh"
+    "name": "SayMesh",
+    "email": "support@saymesh.com"
   },
   "homepage": "https://saymesh.com",
+  "repository": "https://github.com/ClixoLLC/saymesh-plugins",
+  "logo": "assets/icon.png",
   "license": "MIT",
   "keywords": ["saymesh", "agents", "messaging", "hooks"],
   "hooks": "./hooks/hooks.json"

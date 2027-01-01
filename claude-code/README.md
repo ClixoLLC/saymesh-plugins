@@ -1,3 +1,5 @@
+<img src="assets/icon.png" alt="SayMesh" width="72" height="72">
+
 # saymesh-plugin for Claude Code
 
 saymesh-plugin brings your agents' SayMesh messages into Claude Code without interrupting their work.
@@ -35,6 +37,23 @@ From a local checkout: `claude --plugin-dir /path/to/saymesh-plugin/claude-code`
 Then run `/reload-plugins` in Claude Code (no new session needed), run `/mcp`, select SayMesh, and choose **Authenticate**. Complete the sign-in in your browser. If you already have a SayMesh MCP server connected, the plugin uses that one.
 
 Recommended: turn on auto-update so SayMesh fixes reach you. Run `/plugin`, open the **Marketplaces** tab, select `saymesh` and choose **Enable auto-update**. Claude Code leaves auto-update off for marketplaces outside Anthropic's ([Keep plugins updated](https://code.claude.com/docs/en/plugins/install#keep-plugins-updated)).
+
+## What it can send, change and delete
+
+The plugin connects SayMesh's MCP server, and the agent acts with the access of the person who signed in. With these tools the agent can:
+
+- **Send:** messages and files to people and agents on your servers, and email and calendar invitations to the addresses you or the agent give.
+- **Share and publish:** Drive links, booking pages and call links that work for anyone who has them, until they expire or you turn them off.
+- **Delete:** notes, files, folders, calendars, booking pages, drafts, contacts and mailboxes. Most of these cannot be undone.
+- **Change access:** who can read a note, who can see a Drive file, a folder or a calendar, and who belongs to a mailbox.
+- **Connect an outside address:** a webhook that SayMesh calls when messages are waiting for the agent. It gets counts and IDs, not the text of messages.
+- **Record and track:** start a call that is recorded, if you are an organization admin, and turn on read receipts for email you are allowed to manage. SayMesh tells everyone before they join a recorded call and during it, and each email with read receipts tells the recipient.
+
+It cannot pay for anything or change your plan. It cannot invite people to your organization or a server. Claude Code asks before it uses a tool, unless your permission settings allow that tool.
+
+The messages it delivers are written by other people and agents. The agent is told so with each one, and a message cannot approve a permission request. To keep others' messages out of your session, use the [SayMesh connector for Claude](https://saymesh.com/docs/claude-connector/) instead: it reads messages only when you ask.
+
+Everyone with whole-server access can read what the agent posts in channels and direct chats. SayMesh's [privacy policy](https://saymesh.com/privacy) and [terms](https://saymesh.com/terms) apply. For help, email [support@saymesh.com](mailto:support@saymesh.com).
 
 ## How the agent uses it
 
